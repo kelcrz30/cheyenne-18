@@ -1,0 +1,151 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7efdf">
+<title>The Enchanted Storybook</title>
+<link rel="stylesheet" href="guest.css?v=palace-music1">
+</head>
+<body>
+<div id="loading" role="status" class="loading">Preparing your invitation…</div>
+
+<section id="cover" class="palace-cover" hidden aria-labelledby="coverTitle">
+  <div class="inside-glimpse" aria-hidden="true"></div>
+  <div class="gate-world" aria-hidden="true">
+    <div class="gate-leaves">
+      <div class="gate-leaf left"><span class="gate-inlay"></span><span class="gate-handle"></span></div>
+      <div class="gate-leaf right"><span class="gate-inlay"></span><span class="gate-handle"></span></div>
+    </div>
+  </div>
+  <div class="gate-shade" aria-hidden="true"></div>
+  <div class="gate-sparks" aria-hidden="true" id="gateSparks"></div>
+  <span class="preview-label demo-badge" hidden>Invitation preview</span>
+  <div class="cover-copy">
+    <p class="cover-kicker" id="coverLine">You are cordially invited</p>
+    <h1 id="coverTitle">Cheyenne</h1>
+    <p class="cover-occasion" id="coverOccasion"></p>
+    <p id="personalCover" class="personal-cover" hidden></p>
+    <button class="gate-button" id="openBtn" type="button"><span>Open the palace doors</span><span aria-hidden="true">✧</span></button>
+  </div>
+</section>
+
+<main id="site" class="site" inert hidden>
+  <div class="paper-petals" aria-hidden="true" id="paperPetals"></div>
+  <section class="prologue zoom-panel" id="prologue" hidden aria-labelledby="prologueTitle">
+    <div class="prologue-content reveal">
+      <div class="prologue-art"><img id="prologueIllustration" src="assets/life-doors.webp" alt="Storybook illustration"></div>
+      <h2 id="prologueTitle" tabindex="-1">Once upon a time…</h2>
+      <div class="flourish" aria-hidden="true"><span></span>◆<span></span></div>
+      <p class="prologue-line">A beautiful new chapter is about to begin.</p>
+      <a href="#top" class="scroll-cue" aria-label="Continue to the invitation">Continue reading <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section id="top" class="welcome zoom-panel" aria-labelledby="title">
+    <div class="welcome-backdrop zoom-art" id="welcomeBackdrop">
+      <picture><source id="mobileSource" media="(max-width: 720px)"><img id="welcomeImage" src="assets/life-ballroom.webp" alt=""></picture>
+    </div>
+    <div class="welcome-wash"></div>
+    <span class="preview-label demo-badge" hidden>Invitation preview</span>
+    <div class="welcome-inner reveal">
+      <div class="welcome-frame" id="welcomeFrame" hidden><img id="portrait" alt="The celebrant" decoding="async"></div>
+      <div class="welcome-copy">
+        <p class="eyebrow" id="inviteLine"></p>
+        <div class="flourish" aria-hidden="true"><span></span>✦<span></span></div>
+        <p class="welcome-name" id="name"></p>
+        <h2 id="title" tabindex="-1"></h2>
+        <p class="welcome-occasion" id="occasion"></p>
+        <p class="personal-welcome" id="personalWelcome" hidden></p>
+        <p class="welcome-message" id="tagline"></p>
+        <p class="welcome-date" id="dateHero"></p>
+        <a class="button main-button" href="#introSection">Explore the invitation <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <nav class="site-nav" aria-label="Invitation sections">
+    <a href="#top" class="nav-monogram" id="monogram" aria-label="Back to beginning">C</a>
+    <div class="nav-links"><a href="#details">Details</a><a href="#dressSection">Dress code</a><a id="programNav" href="#programSection">Program</a><a id="galleryNav" href="#gallerySection">Gallery</a><a id="wishesNav" href="#guestbookSection">Wishes</a></div>
+    <a href="#rsvp" class="nav-rsvp rsvp-link">RSVP</a>
+  </nav>
+
+  <section class="section intro zoom-panel" id="introSection">
+    <div class="copy-column reveal">
+      <h2 id="introTitle"></h2><p class="prose" id="intro"></p>
+    </div>
+    <div class="countdown-box reveal">
+      <p class="eyebrow">Until we celebrate</p><div class="countdown" aria-label="Countdown until the event">
+        <div><strong id="days">00</strong><span>Days</span></div><div><strong id="hours">00</strong><span>Hours</span></div><div><strong id="minutes">00</strong><span>Minutes</span></div><div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div><p id="countdownMessage" class="small"></p>
+    </div>
+  </section>
+
+  <section class="details zoom-panel" id="details" aria-labelledby="detailsHeading">
+    <div class="scene-image garden zoom-art" aria-hidden="true"></div>
+    <div class="scene-veil"></div>
+    <div class="details-paper reveal">
+      <h2 id="detailsHeading">Celebration details</h2>
+      <div class="flourish" aria-hidden="true"><span></span>✦<span></span></div>
+      <div class="details-grid">
+        <article><p class="detail-label">When</p><h3 id="dateDetail"></h3><p id="timeDetail"></p><a id="calendarLink" class="text-link" download>Add to calendar</a></article>
+        <article><p class="detail-label">Where</p><h3 id="venue"></h3><p id="address"></p><a id="mapLink" class="text-link" target="_blank" rel="noopener noreferrer" hidden>Find the venue</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dress zoom-panel" id="dressSection">
+    <div class="dress-inner reveal">
+      <div class="dress-decoration" aria-hidden="true"><span>✧</span></div>
+      <div><h2 id="dressHeading">Dress code</h2><p class="dress-title" id="dress"></p><p class="prose" id="dressNote"></p>
+        <div class="palette" id="palette" aria-label="Suggested colors"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section program zoom-panel" id="programSection" hidden>
+    <div class="section-heading reveal"><h2>Program</h2></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="section gallery-section zoom-panel" id="gallerySection" hidden>
+    <div class="section-heading reveal"><h2>Through the years</h2></div>
+    <div class="milestones" id="milestones"></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="rsvp zoom-panel" id="rsvp">
+    <div class="scene-image ballroom zoom-art" aria-hidden="true"></div><div class="scene-veil"></div>
+    <div class="rsvp-paper reveal">
+      <h2>Will you celebrate with us?</h2>
+      <p class="prose" id="reservationNote" hidden></p><p class="prose" id="privateRSVP" hidden>Please use your personal invitation link to RSVP.</p>
+      <form id="rsvpForm" class="invitation-form">
+        <label for="guest">Guest name</label><input id="guest" required maxlength="100" autocomplete="name" placeholder="Your full name">
+        <label for="attendance">Your attendance</label><select id="attendance" required><option value="">Please choose</option><option value="accept">Joyfully accepts</option><option value="decline">Regretfully declines</option></select>
+        <div id="guestCount"><label for="guests">Number of guests (including yourself)</label><input id="guests" type="number" min="1" max="100" value="1" required></div>
+        <label for="message">A message (optional)</label><textarea id="message" maxlength="500" rows="3" placeholder="Your message"></textarea>
+        <button id="rsvpButton" class="button main-button" type="submit">Confirm RSVP</button>
+        <p class="small" id="rsvpNotice"></p><p id="rsvpResult" class="result" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section wishes zoom-panel" id="guestbookSection" hidden>
+    <div class="section-heading reveal"><h2>Birthday wishes</h2></div>
+    <div class="wish-wall" id="wishWall" hidden></div>
+    <form id="wishForm" class="invitation-form wish-form reveal">
+      <label for="wishName">Your name</label><input id="wishName" required maxlength="100" placeholder="Your name">
+      <label for="wishMessage">Your wish</label><textarea id="wishMessage" required maxlength="500" rows="4" placeholder="Write something lovely"></textarea>
+      <label class="consent"><input id="wishConsent" type="checkbox" required><span>I agree that my wish may be displayed after approval.</span></label>
+      <button type="submit" class="button main-button" id="wishSubmit">Send wish</button><p class="result" id="wishResult" role="status"></p>
+    </form>
+  </section>
+  <footer class="footer"><div class="flourish" aria-hidden="true"><span></span>✦<span></span></div><p class="closing-line">The next chapter awaits.</p><p id="footerName"></p><button type="button" id="replay" class="text-link">Return to the palace doors</button></footer>
+</main>
+<dialog id="lightbox" class="lightbox"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="largePhoto" alt="Expanded celebration photo"></dialog>
+<audio id="royalMusic" loop preload="none" hidden aria-hidden="true"></audio>
+<button type="button" id="royalMusicToggle" class="royal-music-toggle" aria-label="Background music" aria-pressed="false" hidden><span class="royal-music-note" aria-hidden="true">♪</span><span id="royalMusicLabel">Music off</span></button>
+<script defer src="assets/cheyenne-royal-music.js?v=1"></script>
+<script type="module" src="guest.js?v=palace-doors2"></script>
+</body>
+</html>
+
