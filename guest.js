@@ -1,3 +1,4 @@
+import {updateCalendarLink} from './event-calendar.js';
 // OPEN-GUEST-COUNT v1
 import {guestFetch as fetch} from './cloud.js';
 ﻿const el=id=>document.getElementById(id);
@@ -108,7 +109,7 @@ function render(d){
   const portrait=media(d.portrait);show('welcomeFrame',!!portrait);if(portrait)el('portrait').src=portrait;else el('portrait').removeAttribute('src');
   text('coverTitle',d.name);text('coverOccasion',d.occasion);text('coverLine',d.inviteLine);text('inviteLine',d.inviteLine);text('name',d.name);text('title',d.title);text('occasion',d.occasion);text('tagline',d.tagline);text('dateHero',date+' · '+time);text('monogram',String(d.name||'C').trim().charAt(0)||'C');text('introTitle',d.introTitle||d.title);text('intro',d.intro);
   text('dateDetail',date);text('timeDetail',time);text('venue',d.venue||'To be announced');text('address',d.address);text('dress',d.dress||'To be announced');text('dressNote',d.dressNote);text('footerName',d.name+' · '+d.occasion);
-  el('calendarLink').href='calendar.ics';show('mapLink',!!d.mapEnabled&&!!(d.venue||d.address));
+  updateCalendarLink(el('calendarLink'),d,"e33bd956-b9de-4d49-bce9-4a2eb4ef2a0b@royal-invitation");show('mapLink',!!d.mapEnabled&&!!(d.venue||d.address));
   if(d.mapEnabled&&(d.venue||d.address))el('mapLink').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([d.venue,d.address].filter(Boolean).join(', '));
   const palette=el('palette');palette.replaceChildren();const colors=d.dressColors?.length===4?d.dressColors:[d.accent,d.gold,d.background,'#a38bbe'];
   colors.forEach((v,i)=>{const s=make('span',null,'palette-color'),value=validColor(v,'#e7ded7');s.style.background=value;s.title=value;s.setAttribute('aria-label','Suggested attire color '+(i+1)+': '+value);palette.append(s);});
