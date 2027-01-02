@@ -212,4 +212,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   outline-color: #bb6389;
 }
 .lightbox button { background: var(--rose-dark); }
+
+/* Baby Pink Theme */
+:root {
+  --rose-heading: #BE557B;
+  --rose-copy: #8B3559;
+  --rose-muted: #A34C70;
+  --rose-button: #BC6082;
+  --rose-blush: #F5A5B6;
+}
+
+.palace-cover .cover-copy,
+.palace-cover .cover-copy h1 {
+  color: #F5A5B6;
+}
+
+.site .welcome-name {
+  color: #F5A5B6;
+  -webkit-text-stroke: 0.7px #A34C70;
+}
 /* END CHEYENNE PINK THEME */
