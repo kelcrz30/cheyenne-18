@@ -12,7 +12,24 @@ const specs=[
 const clone=x=>JSON.parse(JSON.stringify(x));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const make=(tag,txt,attrs={})=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
-const keys=[...specs.map(s=>s[0]),'program'];
+const keys=[...specs.map(s=>s[0]),'program','dressColors'];
+
+// Dress code palette v2: mirror the four colors rendered by the live invitation.
+const hexColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+export function visibleDressColors(d){
+ const colors=Array.isArray(d.dressColors)&&d.dressColors.length===4?d.dressColors:[d.accent,d.gold,d.background,'#a38bbe'];
+ return colors.map(v=>hexColor(v)?v.toLowerCase():'#e7ded7');
+}
+export function changeDressColor(base,draft,index,color){
+ if(!Number.isInteger(index)||index<0||index>3||!hexColor(color))throw Error('Select a valid dress code color.');
+ const colors=visibleDressColors(draft);
+ colors[index]=color.toLowerCase();
+ if(same(colors,visibleDressColors(base))){
+  if(Object.hasOwn(base,'dressColors'))draft.dressColors=clone(base.dressColors);else delete draft.dressColors;
+ }else draft.dressColors=colors;
+ return colors;
+}
+
 export function changedFields(base,draft){return Object.fromEntries(keys.filter(k=>!same(base[k],draft[k])).map(k=>[k,clone(draft[k])]));}
 export function mergeDetails(base,draft,fresh){
  const edits=changedFields(base,draft);
@@ -37,6 +54,36 @@ export function mountEventEditor({api,getSession,run,status,refresh}){
  const notice=make('p','Edit the existing online invitation. Saving updates the same published invitation and all existing guest links. Photos, design, music, guest list and RSVPs are not changed.',{class:'subtle'});
  const form=make('form',undefined,{class:'event-detail-form'}),grid=make('div',undefined,{class:'event-fields'}),inputs=new Map();
  for(const [key,label,type,max,required] of specs){const wrap=make('label',label,{for:'event-'+key});const input=make(type==='textarea'?'textarea':'input',undefined,{id:'event-'+key});if(type!=='textarea')input.type=type;else{input.rows=key==='intro'?5:2;wrap.className='wide';}if(max)input.maxLength=max;if(required)input.required=true;if(key==='durationMinutes'){input.min=30;input.max=720;input.step=1;}input.addEventListener('input',()=>{if(!draft)return;draft[key]=type==='number'?Number(input.value):input.value;dirtyStatus();});inputs.set(key,input);wrap.append(input);grid.append(wrap);}
+
+ const palette=make('fieldset',undefined,{class:'event-dress-palette wide'});
+ palette.append(make('legend','Dress code palette'));
+ const paletteHint=make('p','Select the four suggested attire colors shown on the live invitation.',{class:'subtle'});
+ const paletteGrid=make('div',undefined,{class:'event-palette-grid'});
+ const paletteInputs=[],paletteValues=[];
+ for(let i=0;i<4;i++){
+  const label=make('label','Color '+(i+1),{class:'event-palette-option',for:'event-dress-color-'+i});
+  const picker=make('input',undefined,{type:'color',id:'event-dress-color-'+i,value:'#e7ded7'});
+  picker.disabled=true;
+  const value=make('span','#e7ded7',{class:'event-palette-value'});
+  picker.addEventListener('input',()=>{
+   if(!base||!draft)return;
+   changeDressColor(base,draft,i,picker.value);
+   renderPalette();dirtyStatus();
+  });
+  label.append(picker,value);paletteGrid.append(label);
+  paletteInputs.push(picker);paletteValues.push(value);
+ }
+ palette.append(paletteHint,paletteGrid);
+ // Keep the palette near the dress-code fields, before the introduction.
+ const introLabel=inputs.get('introTitle').parentElement;
+ grid.insertBefore(palette,introLabel);
+ function renderPalette(){
+  const colors=draft?visibleDressColors(draft):Array(4).fill('#e7ded7');
+  paletteInputs.forEach((picker,i)=>{
+   picker.disabled=!draft;picker.value=colors[i];paletteValues[i].textContent=colors[i].toUpperCase();
+  });
+ }
+
  const programTitle=make('h2','Program'),programList=make('div',undefined,{class:'event-program'}),add=make('button','+ Add program item',{type:'button',class:'secondary'});
  const footer=make('div',undefined,{class:'event-save'}),message=make('p','',{role:'status','aria-live':'polite'}),reload=make('button','Reload saved details',{type:'button',class:'secondary'}),save=make('button','Save invitation changes',{type:'submit'});footer.append(message,reload,save);form.append(grid,programTitle,programList,add,footer);editor.append(header,notice,form);
  let base=null,draft=null,inviteId=null;
@@ -45,7 +92,7 @@ export function mountEventEditor({api,getSession,run,status,refresh}){
  function renderProgram(){programList.replaceChildren();for(const [i,p] of (draft.program||[]).entries()){const row=make('div',undefined,{class:'event-program-row'});for(const [key,label,max] of [['time','Time',40],['title','Title',120],['detail','Description',240]]){const wrap=make('label',label),input=make(key==='detail'?'textarea':'input');input.value=p[key]||'';input.maxLength=max;if(key==='title')input.required=true;input.addEventListener('input',()=>{p[key]=input.value;dirtyStatus();});wrap.append(input);row.append(wrap);}
  const actions=make('div',undefined,{class:'event-program-actions'});for(const [label,delta] of [['Move up',-1],['Move down',1],['Remove',0]]){const b=make('button',label,{type:'button',class:'secondary'});b.disabled=delta===-1&&i===0||delta===1&&i===draft.program.length-1;b.onclick=()=>{if(delta===0)draft.program.splice(i,1);else [draft.program[i],draft.program[i+delta]]=[draft.program[i+delta],draft.program[i]];renderProgram();dirtyStatus();};actions.append(b);}row.append(actions);programList.append(row);}
  if(!programList.childElementCount)programList.append(make('p','No program items yet.',{class:'subtle'}));}
- function load(i){inviteId=i.id;base=clone(i.data);draft=clone(i.data);for(const [key,input] of inputs)input.value=draft[key]??'';renderProgram();dirtyStatus();}
+ function load(i){inviteId=i.id;base=clone(i.data);draft=clone(i.data);for(const [key,input] of inputs)input.value=draft[key]??'';renderPalette();renderProgram();dirtyStatus();}
  add.onclick=()=>{if(!draft)return;if((draft.program||[]).length>=30){message.textContent='Maximum 30 program items.';return;}draft.program??=[];draft.program.push({time:'',title:'',detail:''});renderProgram();dirtyStatus();};
  reload.onclick=()=>run(async()=>{if(dirty()&&!confirm('Discard your unsaved invitation changes?'))return;const {token,inv}=getSession();if(!inv||!token)throw Error('Please sign in again.');const rows=await api('/rest/v1/invitations?id=eq.'+encodeURIComponent(inv.id)+'&select=id,data',{token});if(!rows.length)throw Error('Invitation not found.');load(rows[0]);status('Current online details loaded.');});
  form.addEventListener('submit',e=>{e.preventDefault();return run(async()=>{
@@ -60,5 +107,5 @@ export function mountEventEditor({api,getSession,run,status,refresh}){
   load(saved[0]);await refresh();message.textContent='Saved online. Open the live invitation to verify.';status('Invitation details saved. Guest links and RSVP records unchanged.');
  });});
  window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});
- return {sync(i){if(!i){this.clear();return;}if(inviteId!==i.id||!dirty())load(i);},clear(){base=null;draft=null;inviteId=null;for(const input of inputs.values())input.value='';programList.replaceChildren();switchTab(false);dirtyStatus();}};
+ return {sync(i){if(!i){this.clear();return;}if(inviteId!==i.id||!dirty())load(i);},clear(){base=null;draft=null;inviteId=null;for(const input of inputs.values())input.value='';renderPalette();programList.replaceChildren();switchTab(false);dirtyStatus();}};
 }

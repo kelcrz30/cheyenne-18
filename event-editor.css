@@ -9,3 +9,15 @@
 .event-save{border-top:1px solid var(--border);padding-top:16px;margin-top:24px;justify-content:flex-end}
 .event-save p{margin:0 auto 0 0;color:#38624a;font-size:14px}
 @media(max-width:630px){.event-fields,.event-program-row{grid-template-columns:1fr}.event-fields .wide,.event-program-row label:nth-child(3),.event-program-actions{grid-column:auto}.event-save button{width:100%}.event-save p{width:100%}}
+
+
+/* BEGIN DRESS PALETTE V2 */
+.event-dress-palette{min-width:0;margin:0;padding:14px 16px 16px;border:1px solid #d8cbd9;border-radius:8px}
+.event-dress-palette legend{font-weight:600;padding:0 6px;color:#3f3545}
+.event-dress-palette .subtle{font-size:13px;margin:0 0 14px}
+.event-palette-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.event-palette-option{display:grid;gap:6px;min-width:0;font-size:13px}
+.online-event-editor .event-palette-option input[type=color]{display:block;width:100%;min-width:0;height:52px;padding:4px;border:1px solid #c9becd;border-radius:6px;background:#fff;cursor:pointer}
+.event-palette-value{font-size:12px;font-family:ui-monospace,monospace;color:#685b6c}
+@media(max-width:630px){.event-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* END DRESS PALETTE V2 */
