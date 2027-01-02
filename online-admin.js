@@ -1,4 +1,4 @@
-import {mountEventEditor} from './event-editor.js?v=palette-722f214421b6';
+import {mountEventEditor} from './event-editor.js?v=photo-6aa65223258e';
 import {api,rpc,ADMIN_UID,SLUG} from './cloud.js';
 const el=id=>document.getElementById(id);let token=null,inv=null,guests=[],responses=[],wishes=[],busy=false;
 const status=(s,error=false)=>{el('status').textContent=s;el('status').classList.toggle('error',error);};

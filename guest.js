@@ -1,3 +1,4 @@
+import {readPhotoSection,photoSectionVisible,photoSrc} from './photo-section.js?v=photo-e96817b9959c';
 import {updateCalendarLink} from './event-calendar.js';
 // OPEN-GUEST-COUNT v1
 import {guestFetch as fetch} from './cloud.js';
@@ -84,17 +85,14 @@ function photoTile(url,alt){
 el('closeLightbox').addEventListener('click',()=>el('lightbox').close());el('lightbox').addEventListener('click',e=>{if(e.target===el('lightbox'))el('lightbox').close();});
 el('lightbox').addEventListener('close',()=>el('largePhoto').removeAttribute('src'));
 function renderGallery(d){
-  const milestones=el('milestones'),gallery=el('gallery');milestones.replaceChildren();gallery.replaceChildren();const used=new Set();
-  for(const c of d.storyChapters||[]){
-    const photos=(c.lifePhotos||[]).map(media).filter(Boolean);
-    if(!photos.length)continue;const section=make('article',null,'milestone reveal'),grid=make('div',null,'milestone-photos');
-    section.append(make('h3',c.lifeLabel||c.title));if(c.lifeCaption)section.append(make('p',c.lifeCaption,'milestone-caption'));
-    photos.forEach((v,i)=>{used.add(v);grid.append(photoTile(v,(c.lifeLabel||c.title)+' photo '+(i+1)));});
-    section.append(grid);milestones.append(section);
-  }
-  (d.gallery||[]).map(media).filter(v=>v&&!used.has(v)).forEach((v,i)=>gallery.append(photoTile(v,'Celebration photo '+(i+1))));
-  show('milestones',!!milestones.childElementCount);show('gallery',!!gallery.childElementCount);
-  const has=!!milestones.childElementCount||!!gallery.childElementCount;show('gallerySection',has);show('galleryNav',has);
+  const s=readPhotoSection(d),milestones=el('milestones'),gallery=el('gallery');
+  milestones.replaceChildren();gallery.replaceChildren();show('milestones',false);
+  const visible=photoSectionVisible(s);
+  text('photoSectionTitle',s.title);show('photoSectionTitle',!!s.title.trim());
+  text('photoSectionDescription',s.description);show('photoSectionDescription',!!s.description.trim());
+  if(visible)s.photos.forEach((v,i)=>gallery.append(photoTile(photoSrc(v),'Celebration photo '+(i+1))));
+  show('gallery',!!gallery.childElementCount);show('gallerySection',visible);show('galleryNav',visible);
+  text('galleryNav',s.photos.length?'Gallery':'Message');
 }
 function render(d){
   config=d;document.title=d.name+' — '+d.title;

@@ -21,3 +21,20 @@
 .event-palette-value{font-size:12px;font-family:ui-monospace,monospace;color:#685b6c}
 @media(max-width:630px){.event-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* END DRESS PALETTE V2 */
+
+/* BEGIN OPTIONAL PHOTO SECTION V1 */
+.event-photo-section{min-width:0;margin:8px 0 0;padding:16px;border:1px solid #dbc9d5;border-radius:8px;display:grid;gap:12px}
+.event-photo-section legend{font-weight:600;padding:0 6px;color:#3f3545}
+.event-photo-section label{display:grid;gap:6px;min-width:0}
+.event-photo-section .event-photo-toggle{display:flex;align-items:center;gap:10px}
+.online-event-editor .event-photo-toggle input[type=checkbox]{width:20px;height:20px;min-width:20px;margin:0;accent-color:#b25d7c}
+.event-photo-section .subtle{font-size:13px;margin:0;line-height:1.5}
+.event-photo-section .event-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px}
+.event-photo-card{display:grid;gap:7px;min-width:0;max-width:180px}
+.event-photo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:#f8edf3}
+.event-photo-card button{min-height:44px}
+.event-photo-section input[type=file]{max-width:100%;font-size:13px}
+.event-photo-section .event-photo-status{font-size:13px;margin:0;color:#725063;overflow-wrap:anywhere}
+.event-photo-section .event-photo-status:empty{display:none}
+@media(max-width:600px){.event-photo-section{padding:12px}.event-photo-section .event-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* END OPTIONAL PHOTO SECTION V1 */
