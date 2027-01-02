@@ -9,7 +9,7 @@
   const replay=document.getElementById('replay');
   const open=document.getElementById('openBtn');
   if(!audio||!button||!label||!cover||!replay||!open)return;
-  audio.src='assets/cheyenne-royal-waltz.mp3';
+  audio.src='assets/cheyenne-custom-322e91a57b3f.mp3';
   audio.loop=true;audio.preload='auto';
   audio.volume=0.70;
   let active=false,preferred=true,pending=0,request=0;

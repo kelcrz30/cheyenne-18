@@ -151,3 +151,65 @@ button,a,input,textarea,select{font:inherit}button,a{touch-action:manipulation}b
 .royal-music-toggle:hover{box-shadow:0 4px 18px #35263543}
 @media(max-width:720px){.royal-music-toggle{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));min-height:42px;padding:7px 11px}}
 /* END CHEYENNE-ROYAL-MUSIC v1 */
+
+/* BEGIN CHEYENNE PINK THEME */
+/* CHEYENNE ROSE PINK v1 — preserve the original palace illustrations and layout. */
+:root {
+  --ink: #73394f !important;
+  --accent: #a4466b !important;
+  --rose-heading: #a33f68;
+  --rose-copy: #73394f;
+  --rose-muted: #8c4b64;
+  --rose-button: #a04469;
+  --rose-dark: #843352;
+  --rose-blush: #ffe9ef;
+}
+body, .site { color: var(--rose-copy); }
+.site h1, .site h2, .site h3, .site .welcome-name,
+.site .closing-line, .site .countdown strong {
+  color: var(--rose-heading);
+}
+.site .welcome-copy h2, .site .eyebrow, .site .countdown-box .eyebrow,
+.site .welcome-occasion, .site .welcome-date, .site .detail-label,
+.site .countdown span, .site .scroll-cue, .site .event time,
+.site .small, .site .result, .site .wish-card strong, .site #footerName {
+  color: var(--rose-muted);
+}
+.site .event p, .site .invitation-form label,
+.site .invitation-form input, .site .invitation-form textarea,
+.site .invitation-form select { color: var(--rose-copy); }
+.site .invitation-form input, .site .invitation-form textarea,
+.site .invitation-form select { border-color: #bc899d; background: #fff9f4e6; }
+.site .invitation-form input::placeholder,
+.site .invitation-form textarea::placeholder { color: #94677b; opacity: 1; }
+.site .invitation-form input[type=checkbox] { accent-color: var(--rose-button); }
+.site .result.error { color: #a12845; }
+.site .button, .site .text-link {
+  color: var(--rose-dark); border-color: #bd839e;
+}
+.site .button:hover, .site .text-link:hover { background: #f8dfe9; }
+.site .main-button { background: var(--rose-button); color: #fff8f9; border-color: var(--rose-button); }
+.site .main-button:hover { background: var(--rose-dark); color: #fff8f9; }
+.site .flourish { color: #bb7992; }
+.site .countdown>div { border-color: #c898aa; outline-color: #c898aa80; }
+.site .petal { background: #db8cabaa; }
+.site .petal:nth-child(3n) { background: #f2b2c1b5; }
+.site .petal:nth-child(4n) { background: #e8a3b99f; }
+.palace-cover .cover-copy {
+  color: var(--rose-blush);
+  text-shadow: 0 2px 4px #4b243eee, 0 3px 18px #49223cbd;
+}
+.palace-cover .cover-copy h1 { color: #ffd3e1; }
+.palace-cover .gate-button {
+  background: #fff2f4; color: var(--rose-dark); border-color: #e4b4c3;
+}
+.palace-cover .gate-button:hover { background: #ffe1eb; }
+.royal-music-toggle { color: var(--rose-dark); background: #fff3f5ed; border-color: #bd839e; }
+.royal-music-toggle .royal-music-note { color: #ad5073; }
+.royal-music-toggle[aria-pressed=true] { background: var(--rose-button); color: #fff8f9; border-color: #f2cad6; }
+.royal-music-toggle[aria-pressed=true] .royal-music-note { color: #ffe2ec; }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline-color: #bb6389;
+}
+.lightbox button { background: var(--rose-dark); }
+/* END CHEYENNE PINK THEME */
